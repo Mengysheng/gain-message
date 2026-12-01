@@ -37,9 +37,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -100,7 +100,7 @@ jobs:
       # 汇总文件放 Artifacts，不提交进仓库：避免和本地冲突，也避免仓库膨胀
       - name: 上传 Markdown 汇总
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: notice-radar-digest
           path: out/
